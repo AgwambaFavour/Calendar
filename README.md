@@ -14,7 +14,8 @@ Built with Expo (React Native) — works on Android and iOS from one codebase.
 - `app/_layout.js` — app startup: sets up the database and notification
   permissions once when the app launches
 - `components/CalendarGrid.js` — the calendar grid itself
-- `components/TaskRow.js` — a single task row in the list
+- `components/TaskRow.js` — a single task row in the list, with swipe-to-delete
+  and a past-due indicator
 - `components/TaskForm.js` — shared form used by both the "new task" and
   "edit task" screens
 - `utils/database.js` — local SQLite storage (fully offline, no server)
