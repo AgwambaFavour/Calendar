@@ -1,50 +1,72 @@
-# Welcome to your Expo app 👋
+# Calendar
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+A minimal, offline-first calendar app with task reminders (notifications or
+full ringing alarms, your choice per task) and support for recurring tasks.
 
-## Get started
+Built with Expo (React Native) — works on Android and iOS from one codebase.
 
-1. Install dependencies
+## What's inside
 
-   ```bash
+- `app/index.js` — main screen: monthly calendar grid + task list for the
+  selected day
+- `app/task/new.js` — add a new task
+- `app/task/[id].js` — view, edit, or delete an existing task
+- `app/_layout.js` — app startup: sets up the database and notification
+  permissions once when the app launches
+- `components/CalendarGrid.js` — the calendar grid itself
+- `components/TaskRow.js` — a single task row in the list
+- `components/TaskForm.js` — shared form used by both the "new task" and
+  "edit task" screens
+- `utils/database.js` — local SQLite storage (fully offline, no server)
+- `utils/recurrence.js` — figures out which dates a recurring task falls on
+- `utils/notifications.js` — schedules the actual notification/alarm
+- `constants/theme.js` — every color/spacing value in the app lives here
+
+## How to run it
+
+You should already have Node.js installed and a project folder created with
+`npx create-expo-app`. To use these files:
+
+1. Copy every file from this project into your `task-reminder-app` folder
+   (or whatever you named it), overwriting what's there.
+2. Open a terminal in that folder and install the dependencies:
+
+   ```
    npm install
    ```
 
-2. Start the app
+3. Start the app:
 
-   ```bash
+   ```
    npx expo start
    ```
 
-In the output, you'll find options to open the app in a
+4. Scan the QR code with the **Expo Go** app on your phone.
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+## Important: testing the alarm feature
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+A few things only show up correctly on a **real phone**, not in any
+simulator:
 
-## Get a fresh project
+- **Notification permission prompt** — the app will ask for permission the
+  first time it opens. Allow it, or reminders won't fire at all.
+- **"Alarms & reminders" Android setting** — for the alarm-style reminder to
+  truly bypass silent mode, Android may ask you to separately enable this in
+  system settings (Settings → Apps → Calendar → Alarms & reminders). If this
+  is denied, the alarm reminder still fires, just as a loud notification
+  instead of a true ringing alarm.
+- **Expo Go limitation** — Expo Go (the app you scan the QR code with) can
+  schedule and show notifications, but for the *most* reliable alarm-style
+  behavior in a real shipped app, you'd eventually want to create a
+  "development build" (a custom version of Expo Go made just for your app).
+  This isn't needed yet — for now, regular Expo Go is enough to build and
+  test everything.
 
-When you're ready, run:
+## Next steps once this is working
 
-```bash
-npm run reset-project
-```
-
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
-
-## Learn more
-
-To learn more about developing your project with Expo, look at the following resources:
-
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
-
-## Join the community
-
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+- Test creating a task with a notification reminder a couple minutes in
+  the future, confirm it fires.
+- Test creating a task with an alarm reminder, put your phone on silent,
+  confirm it still rings.
+- Once you're happy with it, we can package it into a real installable
+  `.apk` file using `eas build`.
